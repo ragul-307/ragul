@@ -1,0 +1,227 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portfolio — RAGUL Portfolio webpage</title>
+  <meta name="description" content="Personal portfolio of Iyappan M — projects, skills, contact">
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#98a0b3;--accent:#6ee7b7;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,system-ui,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071024 0%,#081027 60%);color:#e6eef8;line-height:1.5}
+    .container{max-width:1000px;margin:40px auto;padding:24px}
+    header{display:flex;gap:20px;align-items:center}
+    .avatar{width:120px;height:120px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#60a5fa);flex:0 0 120px;display:grid;place-items:center;font-weight:700;font-size:28px;color:#042;box-shadow:0 6px 24px rgba(3,7,18,0.6)}
+    .intro h1{margin:0;font-size:28px}
+    .intro p{margin:6px 0;color:var(--muted)}
+    .actions{margin-top:12px;display:flex;gap:10px}
+    .btn{background:var(--accent);border:none;padding:8px 14px;border-radius:10px;color:#042;font-weight:700;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}main{display:grid;grid-template-columns:1fr 340px;gap:24px;margin-top:28px}
+@media (max-width:880px){main{grid-template-columns:1fr;}.avatar{width:96px;height:96px}}
+
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:14px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+.section-title{font-weight:700;margin-bottom:10px}
+
+/* Skills */
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skill{background:var(--glass);padding:8px 10px;border-radius:8px;color:var(--muted);font-weight:600}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:600px){.projects{grid-template-columns:1fr}}
+.project{padding:12px;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,0.01),transparent);cursor:pointer}
+.project h4{margin:0 0 6px 0}
+.project p{margin:0;color:var(--muted);font-size:14px}
+
+/* Sidebar */
+.sidebar .card{position:sticky;top:24px}
+.contact-list{display:flex;flex-direction:column;gap:8px}
+.contact-item{display:flex;gap:10px;align-items:center;color:var(--muted)}
+
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(2,6,23,0.6);z-index:60}
+.modal.open{display:grid}
+.modal .modal-card{width:min(720px,92%);background:#041022;padding:18px;border-radius:12px}
+.close{float:right;background:transparent;border:0;color:var(--muted);font-size:18px;cursor:pointer}
+
+/* Form */
+form{display:flex;flex-direction:column;gap:10px}
+input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+
+/* small helpers */
+.muted{color:var(--muted)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="avatar">IM</div>
+      <div class="intro">
+        <h1>RAGUL — Software Developer</h1>
+        <p class="muted">I build web apps, automation scripts and small demo systems. Skills: Python, HTML, CSS, JavaScript, C++.</p>
+        <div class="actions">
+          <button class="btn" id="downloadBtn">Download CV</button>
+          <button class="btn secondary" id="themeBtn">Toggle Theme</button>
+        </div>
+      </div>
+    </header><main>
+  <section>
+    <div class="card">
+      <div class="section-title">About me</div>
+      <p class="muted">Hello! I'm a developer who enjoys turning ideas into working software. I focus on front-end + small backend automation and learning new tech rapidly.</p>
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="card">
+      <div class="section-title">Skills</div>
+      <div class="skills">
+        <div class="skill">Python</div>
+        <div class="skill">HTML & CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">C++</div>
+        <div class="skill">MS Office</div>
+        <div class="skill">Git & GitHub</div>
+      </div>
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="card">
+      <div class="section-title">Projects</div>
+      <div class="projects" id="projects">
+        <div class="project" data-title="Portfolio Website" data-desc="A single-page portfolio built with HTML/CSS/JS. Includes smooth scrolling and a contact form."> 
+          <h4>Portfolio Website</h4>
+          <p class="muted">Single-file responsive portfolio.</p>
+        </div>
+        <div class="project" data-title="Task Manager" data-desc="A JS-powered task manager with add/edit/delete features and localStorage sync.">
+          <h4>Task Manager</h4>
+          <p class="muted">To-do app with persistence.</p>
+        </div>
+        <div class="project" data-title="Python Scraper" data-desc="A command-line Python scraper to extract structured data from websites for learning purposes.">
+          <h4>Python Scraper</h4>
+          <p class="muted">CLI scraper (requests + BeautifulSoup).</p>
+        </div>
+        <div class="project" data-title="Mini Trading Tool" data-desc="A demo that visualizes stock prices and keeps a watchlist (mock data only).">
+          <h4>Mini Trading Tool</h4>
+          <p class="muted">Watchlist + simple charts (demo).</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <aside class="sidebar">
+    <div class="card">
+      <div class="section-title">Contact</div>
+      <div class="contact-list">
+        <div class="contact-item">📍 India</div>
+        <div class="contact-item">✉<span class="muted">.ragul77@gmail.com</span></div>
+        <div class="contact-item">💼 <a href="#projects" style="color:var(--accent);text-decoration:none">View projects</a></div>
+      </div>
+    </div>
+
+    <div style="height:12px"></div>
+
+    <div class="card">
+      <div class="section-title">Get in touch</div>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your name" required>
+        <input type="email" id="email" placeholder="Your email" required>
+        <textarea id="message" rows="4" placeholder="Message" required></textarea>
+        <div style="display:flex;gap:8px">
+          <button type="submit" class="btn">Send</button>
+          <button type="button" class="btn secondary" id="clearBtn">Clear</button>
+        </div>
+        <div id="formStatus" class="muted" style="font-size:13px;margin-top:6px"></div>
+      </form>
+    </div>
+
+  </aside>
+</main>
+
+<footer>
+  Made with ❤️ — <span class="muted">Single-file portfolio</span>
+</footer>
+
+  </div> <!-- Modal --> <div class="modal" id="modal">
+    <div class="modal-card">
+      <button class="close" id="modalClose">✕</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc" class="muted"></p>
+    </div>
+  </div> <script>
+    // Basic interactions
+    const projectsContainer = document.getElementById('projects');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalClose = document.getElementById('modalClose');
+
+    projectsContainer.addEventListener('click', (e)=>{
+      const p = e.target.closest('.project');
+      if(!p) return;
+      modalTitle.textContent = p.dataset.title;
+      modalDesc.textContent = p.dataset.desc;
+      modal.classList.add('open');
+    });
+    modalClose.addEventListener('click', ()=> modal.classList.remove('open'));
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) modal.classList.remove('open') });
+
+    // Theme toggle (simple)
+    const themeBtn = document.getElementById('themeBtn');
+    let dark=true;
+    themeBtn.addEventListener('click', ()=>{
+      if(dark){
+        document.documentElement.style.setProperty('--bg','#f6f8fb');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--muted','#475569');
+        document.documentElement.style.setProperty('--accent','#60a5fa');
+        document.body.style.color='#062240';
+      } else {
+        document.documentElement.style.setProperty('--bg','#071024');
+        document.documentElement.style.setProperty('--card','#0b1220');
+        document.documentElement.style.setProperty('--muted','#98a0b3');
+        document.documentElement.style.setProperty('--accent','#6ee7b7');
+        document.body.style.color='#e6eef8';
+      }
+      dark=!dark;
+    });
+
+    // Contact form (local validation — doesn't send)
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    contactForm.addEventListener('submit', (ev)=>{
+      ev.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){ formStatus.textContent='Please fill all fields.'; return }
+      formStatus.textContent='Thanks, message saved locally in session.';
+      // save to sessionStorage as a demo
+      const saved = JSON.parse(sessionStorage.getItem('messages')||'[]');
+      saved.push({name,email,message,ts:Date.now()});
+      sessionStorage.setItem('messages', JSON.stringify(saved));
+      contactForm.reset();
+    });
+    document.getElementById('clearBtn').addEventListener('click', ()=>{ contactForm.reset(); formStatus.textContent=''; });
+
+    // Download CV demo (creates a small text file)
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const cv = `Iyappan M\nSoftware Developer\nSkills: Python, HTML/CSS, JavaScript, C++\nEmail: your.email@example.com`;
+      const blob = new Blob([cv],{type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'IyappanM_CV.txt'; document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // small enhancement: smooth scroll for hash links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click', (e)=>{ e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'}); }));
+
+  </script></body>
+</html>
